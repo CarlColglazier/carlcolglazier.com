@@ -20,3 +20,4 @@ drafts/
 .DS_Store
 
 /.luarc.json
+**/*.quarto_ipynb
