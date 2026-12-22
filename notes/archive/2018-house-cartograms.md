@@ -4,6 +4,8 @@ date: 2018-11-16
 draft: false
 aliases:
   - "/notes/2018-house-cartograms/"
+resources:
+  - images/test.json
 ---
 
 The divide between urban and rural voters has become an [increasingly
@@ -19,7 +21,8 @@ maps of the 2018 midterm U.S. House election results by populations:
 total population, population of Democratic voters, and population of
 GOP voters.
 
-<script src="//cdnjs.cloudflare.com/ajax/libs/d3/4.11.0/d3.min.js"></script>
+```{=html}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.11.0/d3.min.js"></script>
 
 <script src="https://unpkg.com/cartogram-chart@1.0.6/dist/cartogram-chart.min.js"></script>
 
@@ -37,7 +40,7 @@ GOP voters.
 
 <script>
 var cart;
-d3.json('/images/test.json', function (error, world) {
+d3.json('images/test.json', function (error, world) {
     if (error) throw error;
     const colorScale = d3.scaleOrdinal(["#F8766D", "#619CFF", "#CCCCCC"]);
     cart = Cartogram()
@@ -59,11 +62,12 @@ document.addEventListener('DOMContentLoaded',function() {
   document.querySelector('select[name="pop"]').onchange=changeEventHandler;
 },false);
 function changeEventHandler(event) {
-  if(event.target.value) {
+  if (cart && event.target.value) {
     cart.value(function (obj) { return obj.properties[event.target.value] + 1000;});
   }
 }
 </script>
+```
 
 
 ## How I Made This {#how-i-made-this}

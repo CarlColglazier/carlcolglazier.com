@@ -34,6 +34,20 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "Deriv"
+version = "4.2.0"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "Formula"
+version = "1.2-5"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "KernSmooth"
 version = "2.23-26"
 source = { builtin = true }
@@ -54,6 +68,16 @@ source = { builtin = true }
 force_source = false
 dependencies = [
     "lattice",
+]
+
+[[packages]]
+name = "MatrixModels"
+version = "0.5-4"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "Matrix", requirement = "(>= 1.6-0)" },
+    { name = "Matrix", requirement = "(< 1.8-0)" },
 ]
 
 [[packages]]
@@ -91,7 +115,7 @@ dependencies = []
 [[packages]]
 name = "RCurl"
 version = "1.98-1.17"
-source = { repository = "https://cloud.r-project.org/" }
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = [
     "bitops",
@@ -139,6 +163,15 @@ dependencies = [
 ]
 
 [[packages]]
+name = "Rdpack"
+version = "2.6.4"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "rbibutils", requirement = "(>= 1.3)" },
+]
+
+[[packages]]
 name = "RobStatTM"
 version = "1.0.11"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -152,6 +185,13 @@ dependencies = [
 [[packages]]
 name = "SQUAREM"
 version = "2021.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "SparseM"
+version = "1.84-2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []
@@ -320,6 +360,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "boot"
+version = "1.3-31"
+source = { builtin = true }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "bridgesampling"
 version = "1.1-2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -425,6 +472,32 @@ dependencies = [
     { name = "processx", requirement = "(>= 3.6.1)" },
     "R6",
 ]
+
+[[packages]]
+name = "car"
+version = "3.1-3"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "carData", requirement = "(>= 3.0-0)" },
+    "abind",
+    "Formula",
+    "MASS",
+    "mgcv",
+    "nnet",
+    { name = "pbkrtest", requirement = "(>= 0.4-4)" },
+    "quantreg",
+    { name = "lme4", requirement = "(>= 1.1-27.1)" },
+    "nlme",
+    "scales",
+]
+
+[[packages]]
+name = "carData"
+version = "3.0-5"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "cellranger"
@@ -555,6 +628,25 @@ dependencies = [
 ]
 
 [[packages]]
+name = "corrplot"
+version = "0.95"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "cowplot"
+version = "1.1.3"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.4.0)" },
+    "gtable",
+    "rlang",
+    "scales",
+]
+
+[[packages]]
 name = "cpp11"
 version = "0.5.2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -656,6 +748,27 @@ dependencies = [
     "numDeriv",
     "lifecycle",
     "pillar",
+]
+
+[[packages]]
+name = "doBy"
+version = "4.7.0"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    "boot",
+    "broom",
+    "cowplot",
+    "Deriv",
+    "dplyr",
+    "ggplot2",
+    "MASS",
+    "Matrix",
+    "modelr",
+    "microbenchmark",
+    "rlang",
+    "tibble",
+    "tidyr",
 ]
 
 [[packages]]
@@ -925,6 +1038,21 @@ dependencies = [
 ]
 
 [[packages]]
+name = "ggpath"
+version = "1.0.2"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "backports", requirement = "(>= 1.1.6)" },
+    { name = "cachem", requirement = "(>= 1.0.0)" },
+    { name = "cli", requirement = "(>= 3.0.0)" },
+    { name = "ggplot2", requirement = "(>= 3.3.0)" },
+    { name = "magick", requirement = "(>= 2.7.3)" },
+    { name = "memoise", requirement = "(>= 2.0.0)" },
+    { name = "rlang", requirement = "(>= 0.4.11)" },
+]
+
+[[packages]]
 name = "ggplot2"
 version = "3.5.2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -942,6 +1070,30 @@ dependencies = [
     "tibble",
     { name = "vctrs", requirement = "(>= 0.6.0)" },
     { name = "withr", requirement = "(>= 2.5.0)" },
+]
+
+[[packages]]
+name = "ggpubr"
+version = "0.6.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.5.2)" },
+    { name = "ggrepel", requirement = "(>= 0.9.2)" },
+    "ggsci",
+    { name = "tidyr", requirement = "(>= 1.3.0)" },
+    "purrr",
+    { name = "dplyr", requirement = "(>= 0.7.1)" },
+    { name = "cowplot", requirement = "(>= 1.1.1)" },
+    "ggsignif",
+    "scales",
+    "gridExtra",
+    "glue",
+    "polynom",
+    { name = "rlang", requirement = "(>= 0.4.6)" },
+    { name = "rstatix", requirement = "(>= 0.7.2)" },
+    "tibble",
+    "magrittr",
 ]
 
 [[packages]]
@@ -966,6 +1118,37 @@ dependencies = [
     { name = "ggplot2", requirement = "(>= 3.4.0)" },
     { name = "scales", requirement = "(>= 0.4.1)" },
     { name = "withr", requirement = "(>= 2.1.1)" },
+]
+
+[[packages]]
+name = "ggsci"
+version = "3.2.0"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 2.0.0)" },
+    "scales",
+]
+
+[[packages]]
+name = "ggsignif"
+version = "0.6.4"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.3.5)" },
+]
+
+[[packages]]
+name = "ggtext"
+version = "0.1.2"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.3.0)" },
+    "gridtext",
+    "rlang",
+    "scales",
 ]
 
 [[packages]]
@@ -1051,6 +1234,22 @@ source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = [
     "gtable",
+]
+
+[[packages]]
+name = "gridtext"
+version = "0.1.5"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    "curl",
+    "markdown",
+    "rlang",
+    "Rcpp",
+    "png",
+    "jpeg",
+    "stringr",
+    "xml2",
 ]
 
 [[packages]]
@@ -1242,6 +1441,13 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "jpeg"
+version = "0.1-11"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "jquerylib"
 version = "0.1.4"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -1352,6 +1558,24 @@ dependencies = [
 ]
 
 [[packages]]
+name = "lme4"
+version = "1.1-37"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    "Matrix",
+    "MASS",
+    "lattice",
+    "boot",
+    { name = "nlme", requirement = "(>= 3.1-123)" },
+    { name = "minqa", requirement = "(>= 1.1.15)" },
+    { name = "nloptr", requirement = "(>= 1.0.4)" },
+    { name = "reformulas", requirement = "(>= 0.3.0)" },
+    { name = "Rcpp", requirement = "(>= 0.10.5)" },
+    { name = "RcppEigen", requirement = "(>= 0.3.3.9.4)" },
+]
+
+[[packages]]
 name = "lmtest"
 version = "0.9-40"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -1391,7 +1615,7 @@ dependencies = [
 [[packages]]
 name = "magick"
 version = "2.8.7"
-source = { repository = "https://cloud.r-project.org/" }
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = [
     { name = "Rcpp", requirement = "(>= 0.12.12)" },
@@ -1444,11 +1668,27 @@ dependencies = [
 ]
 
 [[packages]]
+name = "microbenchmark"
+version = "1.5.0"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "mime"
 version = "0.13"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "minqa"
+version = "1.2.8"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "Rcpp", requirement = "(>= 0.9.10)" },
+]
 
 [[packages]]
 name = "modelr"
@@ -1488,6 +1728,13 @@ force_source = false
 dependencies = [
     "lattice",
 ]
+
+[[packages]]
+name = "nloptr"
+version = "2.2.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "nnet"
@@ -1530,6 +1777,21 @@ version = "1.45.0"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "pbkrtest"
+version = "0.5.4"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "lme4", requirement = "(>= 1.1.31)" },
+    "broom",
+    "dplyr",
+    "MASS",
+    "numDeriv",
+    { name = "Matrix", requirement = "(>= 1.2.3)" },
+    { name = "doBy", requirement = "(>= 4.6.22)" },
+]
 
 [[packages]]
 name = "pcaPP"
@@ -1611,6 +1873,20 @@ force_source = false
 dependencies = [
     { name = "Rcpp", requirement = "(>= 0.11.0)" },
 ]
+
+[[packages]]
+name = "png"
+version = "0.1-8"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "polynom"
+version = "1.4-1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "posterior"
@@ -1725,6 +2001,18 @@ dependencies = [
 ]
 
 [[packages]]
+name = "purrrlyr"
+version = "0.0.8"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "dplyr", requirement = "(>= 0.8.0)" },
+    { name = "magrittr", requirement = "(>= 1.5)" },
+    { name = "purrr", requirement = "(>= 0.2.2)" },
+    "Rcpp",
+]
+
+[[packages]]
 name = "pyinit"
 version = "1.1.3"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -1754,6 +2042,19 @@ dependencies = [
 ]
 
 [[packages]]
+name = "quantreg"
+version = "6.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    "SparseM",
+    "Matrix",
+    "MatrixModels",
+    "survival",
+    "MASS",
+]
+
+[[packages]]
 name = "ragg"
 version = "1.4.0"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -1766,6 +2067,13 @@ dependencies = [
 [[packages]]
 name = "rappdirs"
 version = "0.3.3"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "rbibutils"
+version = "2.3"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []
@@ -1850,6 +2158,16 @@ dependencies = [
     "timeDate",
     { name = "vctrs", requirement = "(>= 0.5.0)" },
     "withr",
+]
+
+[[packages]]
+name = "reformulas"
+version = "0.4.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    "Matrix",
+    "Rdpack",
 ]
 
 [[packages]]
@@ -2004,8 +2322,34 @@ dependencies = [
 ]
 
 [[packages]]
+name = "rstatix"
+version = "0.7.2"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = [
+    { name = "tidyr", requirement = "(>= 1.0.0)" },
+    "purrr",
+    { name = "broom", requirement = "(>= 0.7.4)" },
+    { name = "rlang", requirement = "(>= 0.3.1)" },
+    { name = "tibble", requirement = "(>= 2.1.3)" },
+    { name = "dplyr", requirement = "(>= 0.7.1)" },
+    "magrittr",
+    "corrplot",
+    { name = "tidyselect", requirement = "(>= 1.2.0)" },
+    "car",
+    { name = "generics", requirement = "(>= 0.0.2)" },
+]
+
+[[packages]]
 name = "rstudioapi"
 version = "0.17.1"
+source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "rsvg"
+version = "2.6.2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []
@@ -2099,25 +2443,6 @@ force_source = false
 dependencies = []
 
 [[packages]]
-name = "showtext"
-version = "0.9-7"
-source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
-force_source = false
-dependencies = [
-    { name = "sysfonts", requirement = "(>= 0.7.1)" },
-    { name = "showtextdb", requirement = "(>= 2.0)" },
-]
-
-[[packages]]
-name = "showtextdb"
-version = "3.0"
-source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
-force_source = false
-dependencies = [
-    { name = "sysfonts", requirement = "(>= 0.7)" },
-]
-
-[[packages]]
 name = "slider"
 version = "0.3.2"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
@@ -2179,15 +2504,23 @@ force_source = false
 dependencies = []
 
 [[packages]]
-name = "sys"
-version = "3.4.3"
+name = "svglite"
+version = "2.2.1"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
-dependencies = []
+dependencies = [
+    "base64enc",
+    "cli",
+    "lifecycle",
+    { name = "rlang", requirement = "(>= 1.1.0)" },
+    { name = "systemfonts", requirement = "(>= 1.2.3)" },
+    { name = "textshaping", requirement = "(>= 0.3.0)" },
+    "cpp11",
+]
 
 [[packages]]
-name = "sysfonts"
-version = "0.8.9"
+name = "sys"
+version = "3.4.3"
 source = { repository = "https://packagemanager.posit.co/cran/2025-07-01" }
 force_source = false
 dependencies = []

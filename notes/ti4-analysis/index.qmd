@@ -5,10 +5,23 @@ date: 2025-04-21
 categories:
   - Twilight Imperium
   - Stan
+resources:
+  - index_files/core-js-2.5.3/**
+  - index_files/htmltools-fill-0.5.8.1/**
+  - index_files/htmlwidgets-1.6.4/**
+  - index_files/react-18.2.0/**
+  - index_files/reactable-0.4.4/**
+  - index_files/reactable-binding-0.4.4/**
+  - index_files/reactwidget-2.0.0/**
 format:
   html:
     code-tools: true
     toc: true
+knitr:
+  opts_chunk:
+    dev: svglite
+filters:
+  - ../../html/inline-svg.lua
 execute:
   echo: false
   output: true

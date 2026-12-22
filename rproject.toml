@@ -20,7 +20,6 @@ dependencies = [
     "rmarkdown",
     "glue",
     "htmltools",
-    "showtext",
     "gt",
     "brms",
     "tidybayes",
@@ -37,4 +36,10 @@ dependencies = [
     {name = "cfbplotR", git = "https://github.com/sportsdataverse/cfbplotR", commit = "4b95f1b9691c93e71c393ef1a621152a9dfdf57d"},
     "downlit",
     "xml2",
+    "purrrlyr",
+    "ggpubr",
+    "ggpath",
+    "ggtext",
+    "rsvg",
+    "svglite",
 ]

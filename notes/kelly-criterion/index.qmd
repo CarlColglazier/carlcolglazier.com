@@ -12,6 +12,11 @@ fig-dpi: 92
 format:
   html:
     fig-cap-location: bottom
+knitr:
+  opts_chunk:
+    dev: svglite
+filters:
+  - ../../html/inline-svg.lua
 execute:
   echo: false
   output: true
@@ -43,100 +48,246 @@ Despite the odds being heavily on their side, more than a quarter of participant
 
 You can try out this scenario in the interactive below. The slider controls the percentage of your bankroll you bet on each flip.
 
-```{ojs}
-function prob_to_odds(p) {
-  return (1 - p) / p
+```{=html}
+<div class="kelly-sim column-page" id="kelly-cointoss-sim">
+  <div class="kelly-sim-controls">
+    <div class="kelly-sim-slider-group">
+      <label for="kelly-betsize">
+        Bet size: <strong id="kelly-betsize-label">50%</strong>
+      </label>
+      <input id="kelly-betsize" type="range" min="0" max="100" step="1" value="50" />
+      <div class="kelly-sim-hint">Optimal Kelly bet for p = 0.6, +100 odds: <strong>20%</strong></div>
+    </div>
+    <div class="kelly-sim-buttons">
+      <button type="button" class="btn btn-dark btn-sm" id="kelly-bet-btn">Bet</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" id="kelly-reset-btn">Start over</button>
+    </div>
+    <div class="kelly-sim-stats">
+      <div><span class="kelly-sim-stat-label">Bankroll</span><span id="kelly-bankroll">$25.00</span></div>
+      <div><span class="kelly-sim-stat-label">Flips</span><span id="kelly-flips">0</span></div>
+      <div><span class="kelly-sim-stat-label">Last flip</span><span id="kelly-last">—</span></div>
+    </div>
+  </div>
+  <div class="kelly-sim-chart-wrap">
+    <svg id="kelly-chart" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Bankroll over coin flips"></svg>
+  </div>
+</div>
+
+<style>
+.kelly-sim {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  border: 1px solid #dee2e6;
+  background: #fafafa;
 }
-
-function kelly_criterion(prob_win, p_odds) {
-  let b = prob_to_odds(p_odds)
-  return (prob_win * b - (1 - prob_win)) / b
-}
-```
-
-::: column-page
-```{ojs}
-//| label: cointoss-simulation-inputs
-//| panel: sidebar
-viewof betsize = Inputs.range(
-  [0, 100], 
-  {value: 50, step: 1, label: "Bet size (%):"}
-)
-
-array = [25.0, 25.0, 25.0];
-
-viewof addButton = {
-  // Create an HTML button element
-  const button = html`<button>Bet</button>`;
-  // Define what happens when you click the button
-  button.onclick = () => {
-    let bankroll = 25
-    if (array.length > 0) {
-      bankroll = array[array.length - 1];
-    }
-    let win = Math.random() < 0.6 ? 1 : -1;
-    let update = bankroll + (betsize / 100) * bankroll * win;
-    array.push(update); // For example, add a random number to the array
-    // Log the array to the console or update the display
-    console.log(array, bankroll, win, update);
-  };
-  
-  return button;
-}
-
-viewof resetButton = {
-  // Create an HTML button element
-  const rbutton = html`<button>Start over</button>`;
-  // Define what happens when you click the button
-  rbutton.onclick = () => {
-    array.length = 0;
-    array.push(25.0);
-  };
-  return rbutton;
-}
-
-arrayDisplay = {
-  // Wait for the button to be clicked
-  addButton;
-  resetButton;
-  // Return the array for display
-  return array;
-}
-
-arrayDisplay[arrayDisplay.length - 1];
-```
-
-```{ojs}
-//| label: cointoss-simulation-output
-//| panel: fill
-function simulation(betsize) {
-  var data = [];
-  var bankroll = 25.0;
-  for (var i = 0; i < 250; i++) {
-    var bet = (betsize / 100) * bankroll;
-    if (Math.random() < 0.6) {
-      bankroll += bet;
-    } else {
-      bankroll -= bet;
-    }
-    data.push({"time": i, "bankroll": bankroll})
+@media (max-width: 767px) {
+  .kelly-sim {
+    grid-template-columns: 1fr;
   }
-  return data
 }
-data = arrayDisplay.map((y,i) => {
-  let data = {};
-  data["time"] = i;
-  data["value"] = y; 
-  return data;
-});
-//simulation(betsize);
-Plot.plot({
-  marks: [
-    Plot.lineY(data, {x: "time", y: "value"})
-  ]
-})
+.kelly-sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.kelly-sim-slider-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+.kelly-sim-slider-group input[type="range"] {
+  width: 100%;
+  accent-color: #212529;
+}
+.kelly-sim-hint {
+  font-size: 0.78rem;
+  color: #495057;
+  margin-top: 0.2rem;
+}
+.kelly-sim-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+.kelly-sim-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #dee2e6;
+  font-variant-numeric: tabular-nums;
+}
+.kelly-sim-stat-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6c757d;
+}
+#kelly-bankroll, #kelly-flips, #kelly-last {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.kelly-sim-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+}
+</style>
+
+<script>
+(function () {
+  const INITIAL_BANKROLL = 25.0;
+  const WIN_PROB = 0.6;
+  let history = [INITIAL_BANKROLL];
+
+  const slider = document.getElementById("kelly-betsize");
+  const sliderLabel = document.getElementById("kelly-betsize-label");
+  const betBtn = document.getElementById("kelly-bet-btn");
+  const resetBtn = document.getElementById("kelly-reset-btn");
+  const bankrollEl = document.getElementById("kelly-bankroll");
+  const flipsEl = document.getElementById("kelly-flips");
+  const lastEl = document.getElementById("kelly-last");
+  const svg = document.getElementById("kelly-chart");
+  if (!slider || !betBtn || !resetBtn || !svg) return;
+
+  function fmtMoney(v) {
+    if (v >= 1e6) return "$" + v.toExponential(2);
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      el.setAttribute(k, String(v));
+    }
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderChart() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = 640, H = 280;
+    const pad = { top: 20, right: 20, bottom: 38, left: 68 };
+    const iw = W - pad.left - pad.right;
+    const ih = H - pad.top - pad.bottom;
+
+    const maxX = Math.max(1, history.length - 1);
+    const dataMax = Math.max(...history, INITIAL_BANKROLL * 1.2);
+    const yMin = 0;
+    const yMax = dataMax * 1.1;
+
+    const xScale = (i) => pad.left + (history.length === 1 ? 0 : (i / maxX) * iw);
+    const yScale = (v) => pad.top + ih - ((v - yMin) / (yMax - yMin)) * ih;
+
+    // Horizontal gridlines & y labels
+    const yTicks = 4;
+    for (let t = 0; t <= yTicks; t++) {
+      const val = yMin + (t / yTicks) * (yMax - yMin);
+      const y = yScale(val);
+      svg.appendChild(svgEl("line", {
+        x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+        stroke: "#e9ecef", "stroke-width": 1
+      }));
+      svg.appendChild(svgEl("text", {
+        x: pad.left - 8, y: y + 4,
+        "text-anchor": "end", "font-size": 11, fill: "#6c757d"
+      }, val >= 1e5 ? "$" + val.toExponential(1) : "$" + Math.round(val).toLocaleString("en-US")));
+    }
+
+    // Starting bankroll reference line
+    const yInit = yScale(INITIAL_BANKROLL);
+    svg.appendChild(svgEl("line", {
+      x1: pad.left, y1: yInit, x2: W - pad.right, y2: yInit,
+      stroke: "#adb5bd", "stroke-width": 1, "stroke-dasharray": "4,4"
+    }));
+
+    // Axes
+    svg.appendChild(svgEl("line", {
+      x1: pad.left, y1: pad.top, x2: pad.left, y2: H - pad.bottom,
+      stroke: "#495057", "stroke-width": 1
+    }));
+    svg.appendChild(svgEl("line", {
+      x1: pad.left, y1: H - pad.bottom, x2: W - pad.right, y2: H - pad.bottom,
+      stroke: "#495057", "stroke-width": 1
+    }));
+
+    // X ticks
+    const xTickCount = Math.min(maxX, 5);
+    for (let t = 0; t <= xTickCount; t++) {
+      const idx = Math.round((t / xTickCount) * maxX);
+      const x = xScale(idx);
+      svg.appendChild(svgEl("text", {
+        x: x, y: H - pad.bottom + 16,
+        "text-anchor": "middle", "font-size": 11, fill: "#6c757d"
+      }, String(idx)));
+    }
+    svg.appendChild(svgEl("text", {
+      x: pad.left + iw / 2, y: H - 6,
+      "text-anchor": "middle", "font-size": 12, fill: "#495057"
+    }, "Flip"));
+
+    // Line path
+    if (history.length > 1) {
+      const d = history.map((v, i) => (i === 0 ? "M" : "L") + xScale(i).toFixed(2) + "," + yScale(v).toFixed(2)).join(" ");
+      svg.appendChild(svgEl("path", {
+        d: d, fill: "none", stroke: "#212529", "stroke-width": 2,
+        "stroke-linejoin": "round", "stroke-linecap": "round"
+      }));
+    }
+
+    // Current point
+    const lastIdx = history.length - 1;
+    svg.appendChild(svgEl("circle", {
+      cx: xScale(lastIdx), cy: yScale(history[lastIdx]), r: 3.5,
+      fill: history[lastIdx] >= INITIAL_BANKROLL ? "#198754" : "#dc3545"
+    }));
+  }
+
+  function updateUI(lastOutcome) {
+    const current = history[history.length - 1];
+    bankrollEl.textContent = fmtMoney(current);
+    flipsEl.textContent = String(history.length - 1);
+    if (lastOutcome === "win") {
+      lastEl.textContent = "Heads (Win)";
+      lastEl.style.color = "#198754";
+    } else if (lastOutcome === "loss") {
+      lastEl.textContent = "Tails (Loss)";
+      lastEl.style.color = "#dc3545";
+    } else {
+      lastEl.textContent = "—";
+      lastEl.style.color = "";
+    }
+    renderChart();
+  }
+
+  slider.addEventListener("input", () => {
+    sliderLabel.textContent = slider.value + "%";
+  });
+
+  betBtn.addEventListener("click", () => {
+    const frac = Number(slider.value) / 100;
+    const bankroll = history[history.length - 1];
+    const isWin = Math.random() < WIN_PROB;
+    const next = bankroll + frac * bankroll * (isWin ? 1 : -1);
+    history.push(Math.max(0, next));
+    updateUI(isWin ? "win" : "loss");
+  });
+
+  resetBtn.addEventListener("click", () => {
+    history = [INITIAL_BANKROLL];
+    updateUI(null);
+  });
+
+  updateUI(null);
+})();
+</script>
 ```
-:::
 
 ## Defining the Kelly Criterion
 
@@ -377,7 +528,7 @@ df <- sim_df %>%
     )
 ```
 
-We can simulate the scenario for each of the   bettors in @tbl-betsizes. As seen in @fig-losses-1, given the same edge, the   bettors with higher odds of winning can potentially lose their money the fastest. This is because they are betting more of their bankroll each time.
+We can simulate the scenario for each of the   bettors in @tbl-betsizes. As seen in @fig-losses, given the same edge, the   bettors with higher odds of winning can potentially lose their money the fastest. This is because they are betting more of their bankroll each time.
 
 While, the worst-case scenario is within the bounds of the possible, it's not exactly likely. To give an idea for the range of outcomes, we can simulate how the   bettors in @tbl-betsizes might fare. To reduce the effects of random chance, we can aggregate over 1,000 simulations. Here, the same pattern emerges where the bets on higher probability events can lose money quickest, but the worst-case simulated events rarely approach the worst-case over time (losing 2000 bets is unlikely even if you only have a 10% of each bet winning).
 
@@ -422,6 +573,9 @@ df %>%
 #| column: margin
 #| fig-width: 2
 #| fig-height: 2
+#| fig-format: png
+#| dev: png
+#| fig-dpi: 184
 #| fig-cap: "On average, bets with higher odds make more money given the same percentage of expected value"
 #| classes: preview-image
 
@@ -481,6 +635,8 @@ There are two things going on in these simulations:
 #| fig-cap: "The variance of bankrolls increases with the number of bets"
 #| cache: true
 #| animation-hook: ffmpeg
+#| fig-format: png
+#| dev: png
 
 animation <- sim_df %>%
     filter(time <= 500) %>%
@@ -494,7 +650,7 @@ animation <- sim_df %>%
     labs(title = 'Number of bets: {frame_time}', x="Bankroll") +
     transition_time(time)
 
-an <- animate(animation, fps = 24, duration = 5, renderer=ffmpeg_renderer())#, fps = 24, duration = 5)
+an <- animate(animation, fps = 24, duration = 5, device = "png", renderer=ffmpeg_renderer())#, fps = 24, duration = 5)
 
 video_file(an)
 ```
