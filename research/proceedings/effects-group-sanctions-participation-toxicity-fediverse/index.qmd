@@ -1,6 +1,6 @@
 ---
 title: "The Effects of Group Sanctions on Participation and Toxicity: Quasi-experimental Evidence from the Fediverse"
-date: 2024-06
+date: 2024-06-01
 title-block-banner: true
 author:
   - name: Carl Colglazier
@@ -11,18 +11,33 @@ author:
     affiliation: Northwestern University
 pub-info:
   reference: >-
-    <strong>Colglazier, Carl</strong>, Nathan TeBlunthuis, and Aaron Shaw. 2024. “The Effects of Group Sanctions on Participation and Toxicity: Quasi-Experimental Evidence from the Fediverse”. <em>Proceedings of the International AAAI Conference on Web and Social Media</em> 18 (1):315-28. https://doi.org/10.1609/icwsm.v18i1.31316.
+    **Colglazier, Carl**, Nathan TeBlunthuis, and Aaron Shaw. 2024. “The Effects of Group Sanctions on Participation and Toxicity: Quasi-Experimental Evidence from the Fediverse”. *Proceedings of the International AAAI Conference on Web and Social Media* 18 (1):315-28. https://doi.org/10.1609/icwsm.v18i1.31316.
 
   links:
     - name: Final version
       url: https://doi.org/10.1609/icwsm.v18i1.31316
-      icon: "fa-solid fa-scroll"
+      icon: "fa6-solid:scroll"
     - name: Preprint
       url: https://arxiv.org/abs/2404.02109
-      icon: "ai ai-arxiv"
+      icon: "academicons:arxiv"
     - name: Add to Zotero
       url: https://www.zotero.org/save?type=doi&q=10.1609/icwsm.v18i1.31316
-      icon: "ai ai-zotero"
+      icon: "academicons:zotero"
+listing-item:
+  extra:
+    pub-info:
+      reference: >-
+        **Colglazier, Carl**, Nathan TeBlunthuis, and Aaron Shaw. 2024. “The Effects of Group Sanctions on Participation and Toxicity: Quasi-Experimental Evidence from the Fediverse”. *Proceedings of the International AAAI Conference on Web and Social Media* 18 (1):315-28. https://doi.org/10.1609/icwsm.v18i1.31316.
+      links:
+        - name: Final version
+          url: https://doi.org/10.1609/icwsm.v18i1.31316
+          icon: "fa6-solid:scroll"
+        - name: Preprint
+          url: https://arxiv.org/abs/2404.02109
+          icon: "academicons:arxiv"
+        - name: Add to Zotero
+          url: https://www.zotero.org/save?type=doi&q=10.1609/icwsm.v18i1.31316
+          icon: "academicons:zotero"
 ---
 
 # Abstract
@@ -32,9 +47,9 @@ Online communities often overlap and coexist, despite incongruent norms and appr
 
 ## Citation
 
-<p class="buttons" style="text-align:center;">
-<a class="btn btn-danger" target="_blank" href="https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588">{{< ai zotero >}}&emsp;Add to Zotero {{< fa square-arrow-up-right >}}</a>
-</p>
+::: {.buttons style="text-align:center;"}
+[{{< iconify academicons:zotero >}}`&emsp;`{=html}Add to Zotero {{< iconify fa6-solid:square-arrow-up-right >}}](https://www.zotero.org/save?type=doi&q=10.1609/icwsm.v18i1.31316){.btn .btn-danger target="_blank"}
+:::
 
 ```bibtex
 @article{colglazierEffectsGroupSanctions2024a,

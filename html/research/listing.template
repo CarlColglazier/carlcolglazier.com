@@ -1,0 +1,88 @@
+::: {.research .project-list}
+```{=html}
+<ul class="list">
+```
+
+$for(items)$
+```{=html}
+<li class="project" $it.metadata-attrs$>
+```
+
+::: {.project-content .listing-pub-info}
+$if(it.pub-info.reference)$
+$it.pub-info.reference$
+$endif$
+:::
+
+$if(it.categories)$
+::: {.project-categories}
+$for(it.categories)$
+::: {.project-category}
+[$it$](#category=$it$)
+:::
+
+$endfor$
+:::
+$endif$
+
+$if(it.path)$
+::: {.project-details-listing}
+```{=html}
+<ul class="project-links">
+<li class="project-link details">
+```
+
+[`<iconify-icon role="img" inline icon="fa6-solid:circle-info"></iconify-icon>`{=html} Full details »]($it.path$){.listing-name}
+
+```{=html}
+</li>
+```
+
+$if(it.pub-info.links)$
+$for(it.pub-info.links)$
+```{=html}
+<li class="project-link">
+<a href="$it.url$">$if(it.icon)$<iconify-icon role="img" inline icon="$it.icon$"></iconify-icon> $endif$$it.name$</a>
+</li>
+```
+
+$endfor$
+$endif$
+
+```{=html}
+</ul>
+```
+:::
+$else$
+$if(it.pub-info.links)$
+::: {.project-details-listing}
+```{=html}
+<ul class="project-links">
+```
+
+$for(it.pub-info.links)$
+```{=html}
+<li class="project-link">
+<a href="$it.url$">$if(it.icon)$<iconify-icon role="img" inline icon="$it.icon$"></iconify-icon> $endif$$it.name$</a>
+</li>
+```
+
+$endfor$
+
+```{=html}
+</ul>
+```
+:::
+$endif$
+$endif$
+
+```{=html}
+</li>
+```
+
+$endfor$
+
+```{=html}
+</ul>
+```
+:::

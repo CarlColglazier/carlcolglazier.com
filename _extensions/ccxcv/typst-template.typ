@@ -26,7 +26,7 @@
   paper: "us-letter",
   lang: "en",
   region: "US",
-  font: (),
+  font: ("Libertinus Sans",),
   fontsize: 11pt,
   sectionnumbering: none,
   toc: false,
@@ -41,9 +41,9 @@
   set text(
     lang: lang,
     region: region,
-    font: font,
     size: fontsize,
     hyphenate: false,
+    ..if font.len() > 0 { (font: font) } else { (:) },
   )
   set heading(numbering: sectionnumbering)
 

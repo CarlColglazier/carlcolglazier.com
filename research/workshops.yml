@@ -10,6 +10,6 @@
     links:
     - name: Workshop paper
       url: https://doi.org/10.36190/2024.43
-      icon: "fa-solid fa-scroll"
+      icon: "fa6-solid:scroll"
     - name: Demo
       url: https://carlcolglazier.com/demos/deweb2024/

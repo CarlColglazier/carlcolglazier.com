@@ -14,17 +14,32 @@ author:
 doi: 10.1145/3145574.3145588
 pub-info:
   reference: >-
-    Blandin, Nicole, <strong>Carl Colglazier</strong>, John O'Hare, and Paul Brenner. "Parallel Python for Agent-based Modeling at a Global Scale." In <em>Proceedings of the 2017 International Conference of The Computational Social Science Society of the Americas</em>. Association for Computing Machinery, 2017.
+    Blandin, Nicole, **Carl Colglazier**, John O'Hare, and Paul Brenner. "Parallel Python for Agent-based Modeling at a Global Scale." In *Proceedings of the 2017 International Conference of The Computational Social Science Society of the Americas*. Association for Computing Machinery, 2017.
   links:
   - name: Final version
     url: https://doi.org/10.1145/3145574.3145588
-    icon: "fa-solid fa-scroll"
+    icon: "fa6-solid:scroll"
   - name: Code
     url: https://github.com/crcresearch/GOS/tree/css2017
-    icon: "fa-brands fa-github"
+    icon: "fa6-brands:github"
   - name: Add to Zotero
     url: https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588
-    icon: "ai ai-zotero"
+    icon: "academicons:zotero"
+listing-item:
+  extra:
+    pub-info:
+      reference: >-
+        Blandin, Nicole, **Carl Colglazier**, John O'Hare, and Paul Brenner. "Parallel Python for Agent-based Modeling at a Global Scale." In *Proceedings of the 2017 International Conference of The Computational Social Science Society of the Americas*. Association for Computing Machinery, 2017.
+      links:
+      - name: Final version
+        url: https://doi.org/10.1145/3145574.3145588
+        icon: "fa6-solid:scroll"
+      - name: Code
+        url: https://github.com/crcresearch/GOS/tree/css2017
+        icon: "fa6-brands:github"
+      - name: Add to Zotero
+        url: https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588
+        icon: "academicons:zotero"
 ---
 
 ## Abstract
@@ -33,9 +48,9 @@ We introduce a global scale parallel python modeling platform alongside an examp
 
 ## Citation
 
-<p class="buttons" style="text-align:center;">
-<a class="btn btn-danger" target="_blank" href="https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588">{{< ai zotero >}}&emsp;Add to Zotero {{< fa square-arrow-up-right >}}</a>
-</p>
+::: {.buttons style="text-align:center;"}
+[{{< iconify academicons:zotero >}}`&emsp;`{=html}Add to Zotero {{< iconify fa6-solid:square-arrow-up-right >}}](https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588){.btn .btn-danger target="_blank"}
+:::
 
 ```bibtex
 @inproceedings{blandin2017parallel,

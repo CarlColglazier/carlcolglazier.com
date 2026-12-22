@@ -1,6 +1,6 @@
 ---
 title: "Parallel Python for Agent-Based Modeling at a Global Scale"
-date: 2023-10
+date: 2023-10-01
 title-block-banner: true
 author:
   - name: Eva Dziadula
@@ -16,17 +16,32 @@ author:
 doi: 10.1007/s42001-023-00226-7
 pub-info:
   reference: >-
-    Dziadula, Eva, John O’Hare, <strong>Carl Colglazier</strong>, Marie C. Clay, and Paul Brenner. "Modeling economic migration on a global scale." <em>Journal of Computational Social Science</em> 6, no. 2 (2023): 1125-1145.
+    Dziadula, Eva, John O’Hare, **Carl Colglazier**, Marie C. Clay, and Paul Brenner. "Modeling economic migration on a global scale." *Journal of Computational Social Science* 6, no. 2 (2023): 1125-1145.
   links:
   - name: Final version
     url: https://doi.org/10.1007/s42001-023-00226-7
-    icon: "fa-solid fa-scroll"
+    icon: "fa6-solid:scroll"
   - name: Code
     url: https://github.com/crcresearch/gos
-    icon: "fa-brands fa-github"
+    icon: "fa6-brands:github"
   - name: Add to Zotero
     url: https://www.zotero.org/save?type=doi&q=10.1007/s42001-023-00226-7
-    icon: ai ai-zotero
+    icon: "academicons:zotero"
+listing-item:
+  extra:
+    pub-info:
+      reference: >-
+        Dziadula, Eva, John O’Hare, **Carl Colglazier**, Marie C. Clay, and Paul Brenner. "Modeling economic migration on a global scale." *Journal of Computational Social Science* 6, no. 2 (2023): 1125-1145.
+      links:
+      - name: Final version
+        url: https://doi.org/10.1007/s42001-023-00226-7
+        icon: "fa6-solid:scroll"
+      - name: Code
+        url: https://github.com/crcresearch/gos
+        icon: "fa6-brands:github"
+      - name: Add to Zotero
+        url: https://www.zotero.org/save?type=doi&q=10.1007/s42001-023-00226-7
+        icon: "academicons:zotero"
 ---
 
 ## Abstract
@@ -35,9 +50,9 @@ We introduce a global-scale migration model centered on neoclassical economic mi
 
 ## Citation
 
-<p class="buttons" style="text-align:center;">
-<a class="btn btn-danger" target="_blank" href="https://www.zotero.org/save?type=doi&q=10.1145/3145574.3145588">{{< ai zotero >}}&emsp;Add to Zotero {{< fa square-arrow-up-right >}}</a>
-</p>
+::: {.buttons style="text-align:center;"}
+[{{< iconify academicons:zotero >}}`&emsp;`{=html}Add to Zotero {{< iconify fa6-solid:square-arrow-up-right >}}](https://www.zotero.org/save?type=doi&q=10.1007/s42001-023-00226-7){.btn .btn-danger target="_blank"}
+:::
 
 ```bibtex
 @article{dziadula2023modeling,

@@ -2,7 +2,7 @@
 title: "Carl Colglazier"
 suppress-bibliography: true
 link-citations: false
-brand: false
+#brand: false # Disabled temporarily: q2 2.0.54 rejects `brand: false` (Q-14-1)
 format:
   ccxcv-typst:
     keep-typ: true
@@ -13,7 +13,7 @@ format:
     columns: 1
     toc: false
     fontsize: 11pt
-    mainfont: "Libertinus Serif" #"Sabon Next LT"
+    mainfont: "Libertinus Sans" #"Sabon Next LT"
 execute:
   echo: false
   warning: false
@@ -84,6 +84,13 @@ Phi Beta Kappa, Caldwell Fellow, Benjamin Franklin Scholar, Honors, _Summa Cum L
 # Professional Experience
 
 ```{=typst}
+#resume-entry(
+  title: "Dime Line Trading",
+  location: "Chicago, IL",
+  date: "August 2025 - Present",
+  description: "Quantitative Developer",
+)
+
 #resume-entry(
   title: "IBM",
   location: "Durham, NC",
@@ -159,8 +166,10 @@ get_yaml_date_from_yaml <- function(data) {
 )
 ```
 
-```{r, echo=FALSE, output='asis'}
+```{r}
 #| label: journals-proceedings
+#| echo: false
+#| output: asis
 proceeding_files <- Sys.glob(here("research/proceedings/*/index.qmd"))
 journal_files <- Sys.glob(here("research/journals/*/index.qmd"))
 # merge
@@ -194,7 +203,9 @@ cat(x, sep="\n\n")
 )
 ```
 
-```{r, echo=FALSE, output='asis'}
+```{r}
+#| echo: false
+#| output: asis
 workshop_yaml <- here("research/workshops.yml")
 conference_yaml <- here("research/conferences.yml")
 all_yaml <- merge_yaml(c(workshop_yaml, conference_yaml))

@@ -40,7 +40,7 @@ I can do the same thing for sub-projects. For example, I have my own project for
 
 [GNU Make](https://www.gnu.org/software/make/) is generally used by programmers to compile complex programs with dependencies, but it can also be adapted to handle complex data pipelines. Because my dissertation is composed of three different sub-projects, I outsource some of the more complicated data work to the repositories for those individual subprojects (and then put the relevant results into the data directory). I currently have things configured into individual notebooks for things like building plots and then save the results by assigning it to a variable and running `saveRDS`.
 
-::: .column-body-outset-right
+::: {.column-body-outset-right}
 ```make
 render:
 	quarto render notebooks

@@ -6,9 +6,9 @@ listing:
   feed:
     title: "Carl Colglazier's Notes"
   contents:
-    - "*.qmd"
-    - "*.md"
-    - "!archive/"
+    - "*/index.qmd"
+    - "*/index.md"
+    - "!archive/**"
   sort: "date desc"
   type: grid
   fields: [title, description, date]

@@ -7,7 +7,7 @@ categories:
 date: 2018-11-10
 draft: false
 resources:
-  - /images
+  - images/**
 ---
 
 On Tuesday, the United States elected its representatives for the next

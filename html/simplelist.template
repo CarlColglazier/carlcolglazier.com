@@ -1,0 +1,3 @@
+$for(items)$
+- [$it.title$]($it.path$)
+$endfor$

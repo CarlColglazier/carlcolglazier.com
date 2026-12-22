@@ -1,19 +1,19 @@
+quarto-required: "^2"
+
 project:
   type: website
-  execute-dir: project
+  execute-dir: file
   preview:
     port: 3456
   render:
-    - "*.qmd"
-    - "*.md"
-    - "!etc/"
-    - "!drafts/"
-    - "!rv/"
+    - "**/*.qmd"
+    - "**/*.md"
+    - "!drafts/**"
+    - "!rv/**"
     #- "!documents/"
-  resources:
-    - "files/**"
+  #resources:
+  #  - "files/**"
 
-pagetitle: "{{< meta title >}}"
 author-meta: "Carl Colglazier"
 brand: _brand.yml
 website:
@@ -36,12 +36,11 @@ website:
       #  file: "code/index.qmd"
   page-footer:
     center: |
-      <span class="faux-block">{{< fa brands creative-commons >}} Carl Colglazier</span>
-      <span class="faux-block">All content licensed under<br>[{{< fa brands creative-commons >}}{{< fa brands creative-commons-by >}}{{< fa brands creative-commons-nc >}}Creative Commons CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)</span>
+      [{{< iconify fa6-brands:creative-commons >}} Carl Colglazier]{.faux-block}
+      [All content licensed under`<br>`{=html}[{{< iconify fa6-brands:creative-commons >}}{{< iconify fa6-brands:creative-commons-by >}}{{< iconify fa6-brands:creative-commons-nc >}}Creative Commons CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)]{.faux-block}
     right: |
-      <span class="faux-block">Made with [Quarto{{< iconify simple-icons:quarto >}}](https://quarto.org/)</span>
-      <span class="faux-block">View the source on [GitHub{{< fa brands github >}}](https://github.com/carlcolglazier/carlcolglazier.com)</span>
-      <span class="hidden">{{< ai arxiv >}}</span>
+      [Made with [Quarto{{< iconify simple-icons:quarto >}}](https://quarto.org/)]{.faux-block}
+      [View the source on [GitHub{{< iconify fa6-brands:github >}}](https://github.com/carlcolglazier/carlcolglazier.com)]{.faux-block}
     left:
     - text: "{{< iconify bi globe size=1.1em title='Website' >}}"
       href: "https://carlcolglazier.com"
@@ -73,6 +72,7 @@ format:
     #  body-width: 650px
     #  sidebar-width: 350px
     fig-width: 6
+    fig-format: svg
     toc: false
     code-link: true
     fig-cap-location: margin
@@ -84,3 +84,5 @@ format:
 
 execute:
   freeze: auto
+  record: true
+  record-sources: "q2,engine"
